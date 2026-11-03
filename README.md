@@ -136,6 +136,50 @@ Your login stays on your PC, in your Windows account, and is sent only to paperM
 a password.
 
 
+## Ariadne: let an AI assistant use Tether (new in 0.3)
+
+Ariadne connects Tether to an AI assistant that supports MCP (Model Context Protocol), such as
+Claude Code or Claude Desktop. You can then ask the assistant, in plain words, to:
+
+- read paperMoney's latest price, bid and ask, and recent candles for a symbol
+- draw the box on a symbol's chart, move its entry, target or stop, flip it between long and short,
+  or remove it
+- describe the box as it is now: prices, shares, reward-to-risk, dollars at risk and to gain, and the
+  bracket order Tether would build
+
+For example: "Draw a long box on SPY at the current price with 100 shares", "Move the stop to
+752.40", "Flip the box".
+
+Ariadne can't place, preview or change orders: it has no way to. Orders go only from Tether's ticket
+window, when you press Confirm & send yourself.
+
+It needs thinkorswim logged in to paperMoney and paperMoney connected in Tether (see Connecting
+paperMoney above). thinkorswim draws Ariadne's box itself, and it's separate from the box Ctrl+Alt+T
+starts.
+
+To set it up, tell your assistant to run Tether.exe with --mcp. Use the place you unzipped Tether
+instead of the example path:
+
+- Claude Code: run this in a terminal:
+
+      claude mcp add ariadne -- "C:\Users\you\Documents\Tether\Tether.exe" --mcp
+
+- Claude Desktop: open Settings > Developer > Edit Config, add this to the file, save it and restart
+  Claude Desktop (in this file each \ in the path is written twice):
+
+      {
+        "mcpServers": {
+          "ariadne": {
+            "command": "C:\\Users\\you\\Documents\\Tether\\Tether.exe",
+            "args": ["--mcp"]
+          }
+        }
+      }
+
+- Other assistants: add an MCP server that runs Tether.exe with the argument --mcp (it uses stdio,
+  standard input and output).
+
+
 ## Send feedback
 
 This test is about three questions:
@@ -199,7 +243,9 @@ To do it by hand instead:
 
 Tether runs on your PC. It sends nothing anywhere except to paperMoney, and only once you've
 connected it: to check the login, read prices, draw the box in thinkorswim if you turned that on,
-and send paperMoney orders. Diagnostics leave your PC only if you copy and send them
+and send paperMoney orders. If you connect an AI assistant with Ariadne, what it reads through
+Ariadne (prices, candles and the box) goes to that assistant and the company that runs it.
+Diagnostics leave your PC only if you copy and send them
 yourself. They contain your Tether settings and recent activity, never your paperMoney login or account numbers.
 
 

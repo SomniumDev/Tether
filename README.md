@@ -116,6 +116,9 @@ from the thinkorswim website:
 A login lasts at least a day and a half, and longer if you leave it alone. When it runs out, Tether says so, and you repeat steps 3 to 5 (the
 bookmark is already saved).
 
+A thinkorswim update usually ends the saved login too, so after thinkorswim updates you'll likely
+need to connect again the same way.
+
 Your login stays on your PC, in your Windows account, and is sent only to paperMoney. Treat it like
 a password.
 
@@ -192,9 +195,10 @@ Problems we know about:
 
 - Tracking is poor while you move the cursor around the chart, and can lag behind the chart.
 - Right after you zoom, the box can sit at the wrong prices for a moment before it corrects itself.
-- **You have to reconnect paperMoney every day or two.** The saved login runs out, and connecting again
-  takes a few steps (see "Connecting paperMoney" above). This only affects sending paperMoney orders;
-  the box works without it.
+- **You have to reconnect paperMoney every day or two, and usually after a thinkorswim update.** The
+  saved login runs out (a thinkorswim update usually ends it too), and connecting again takes a few
+  steps (see "Connecting paperMoney" above). This only affects sending paperMoney orders; the box
+  works without it.
 
 Planned:
 

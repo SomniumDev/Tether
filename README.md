@@ -1,4 +1,4 @@
-# Tether: free test run (alpha 0.2.1)
+# Tether: free test run (alpha 0.3)
 
 By SomniumDev
 
@@ -17,11 +17,11 @@ By SomniumDev
     - Poor tracking while you move the cursor around the chart
     - Laggy tracking: right after you zoom, the box can sit at the wrong prices for a
       moment before it corrects itself
+    Turning on "Draw the box in thinkorswim" in Settings avoids both (see below).
 
 Tether draws a position box on your thinkorswim chart: target, entry and stop, with your
 shares, risk, reward and reward-to-risk. The box stays on its candles as you scroll and zoom. In
 paperMoney you can also send the box to paperMoney as a bracket order (entry, target and stop).
-
 
 ## Why Windows warns you
 
@@ -33,6 +33,7 @@ history on the file, not that something is wrong with it.
 
 To open it anyway: click "More info", then "Run anyway". If your PC has Smart App Control turned on,
 Windows may block it with no option to continue. Please tell us if that happens.
+
 
 ## What you need
 
@@ -77,6 +78,18 @@ while one is running moves the box there.
 
 You can change the hotkeys in Settings.
 
+### Draw the box in thinkorswim (new in 0.3)
+
+Turn on "Draw the box in thinkorswim (no lag)" in Settings, and thinkorswim draws the box itself as
+its own drawings, so it stays exactly on its candles as you scroll and zoom. It needs paperMoney
+connected (see Connecting paperMoney below) and takes effect the next time you start the box.
+
+Ctrl+Alt+T starts and removes it as usual. To change it, press on a line or an edge and drag; there's
+no need to click the drawing first:
+   - the target and stop lines set your target and stop
+   - the line between the green and red parts sets your entry
+   - the left and right edges change the width
+
 ### What to start
 
 - Box only: just the box. Nothing can be sent.
@@ -99,10 +112,10 @@ Turn on: it runs thinkorswim's own switch to turn on Java accessibility for your
 Restart thinkorswim afterwards. Turn off (in the same place) undoes it. To always use one account
 instead, choose it in Settings > Advanced.
 
-### Connecting paperMoney (for paperMoney orders only)
+### Connecting paperMoney (for paperMoney orders and the box drawn in thinkorswim)
 
-The box works without this. You only need it to send paperMoney orders, and it needs a login
-from the thinkorswim website:
+The usual box works without this. You need it to send paperMoney orders and for "Draw the box in
+thinkorswim", and it needs a login from the thinkorswim website:
 
 1. In Tether, choose paperMoney under What to start, then click Connect paperMoney.
 2. Click Copy the bookmark. Then, in your web browser, add a new bookmark and paste what you copied
@@ -184,8 +197,9 @@ To do it by hand instead:
 
 ## Privacy
 
-Tether runs on your PC. It sends nothing anywhere, except to paperMoney when you connect it
-and when you send a paperMoney order. Diagnostics leave your PC only if you copy and send them
+Tether runs on your PC. It sends nothing anywhere except to paperMoney, and only once you've
+connected it: to check the login, read prices, draw the box in thinkorswim if you turned that on,
+and send paperMoney orders. Diagnostics leave your PC only if you copy and send them
 yourself. They contain your Tether settings and recent activity, never your paperMoney login or account numbers.
 
 
@@ -195,10 +209,11 @@ Problems we know about:
 
 - Tracking is poor while you move the cursor around the chart, and can lag behind the chart.
 - Right after you zoom, the box can sit at the wrong prices for a moment before it corrects itself.
+- The box drawn in thinkorswim (new in 0.3, in Settings) doesn't have these two problems.
 - **You have to reconnect paperMoney every day or two, and usually after a thinkorswim update.** The
   saved login runs out (a thinkorswim update usually ends it too), and connecting again takes a few
-  steps (see "Connecting paperMoney" above). This only affects sending paperMoney orders; the box
-  works without it.
+  steps (see "Connecting paperMoney" above). This only affects paperMoney orders and the box drawn
+  in thinkorswim; the usual box works without it.
 
 Planned:
 

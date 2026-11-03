@@ -2,6 +2,10 @@
 
 By SomniumDev
 
+> **Development is paused until after the new year** while I focus on finals and college work.
+> Tether 0.3 keeps working in the meantime, but there won't be updates until then, and replies in
+> [Discussions](https://github.com/SomniumDev/Tether/discussions/1) may be slow.
+
     THIS IS A TEST RUN ONLY.
     It's free, and it's here to find out whether traders want a tool like this.
     It isn't a finished product, and it may change or stop at any time.
